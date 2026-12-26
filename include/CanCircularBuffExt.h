@@ -21,6 +21,7 @@
  * INCLUDE FILES
 **********************************************************************************************************************/
 #include "CanCircularBuffConfig.h"
+#include "Core_Types.h"
 
 /************************************************* END OF INCLUDE FILES **********************************************/
 
@@ -45,6 +46,29 @@
 /**********************************************************************************************************************
  * TYPEDEFS
  *********************************************************************************************************************/
+typedef struct
+{
+    uint32_t u32Identifier;
+    uint8_t  u8DataLength;
+    union
+    {
+        uint8_t  u8Data[8];
+        uint16_t u16Data[4];
+        uint32_t u32Data[2];
+        uint64_t u64Data;
+    } uCanData;
+    uint32_t u32Timestamp;
+} CanCircularBuff_FrameType;
+
+typedef struct
+{
+    CanCircularBuff_FrameType *psBuffer;
+    uint16_t                 u16Capacity;
+    uint16_t                 u16Count;
+    uint16_t                 u16WriteIndex;
+    uint16_t                 u16ReadIndex;
+    bool                     bIsInitialized;
+} CanCircularBuff_InstanceType;
 
 /****************************************************** END OF TYPEDEF ***********************************************/
 
